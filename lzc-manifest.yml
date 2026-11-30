@@ -4,12 +4,12 @@ application:
   upstreams:
     - location: /
       backend: http://gosonic:4533/
-
 services:
   gosonic:
     # 上游镜像 ghcr.io/miantiao-me/gosonic，只有 latest / sha-<commit> tag（无版本 tag），
     # 按「不用 latest」规则钉住 sha tag 的 digest。
-    image: ghcr.1ms.run/miantiao-me/gosonic:sha-0b72861@sha256:86e246828ce1aff8ddf9779b8baeac2d5aef044f522b7ec1203d74d68600fb8f
+    # upstream: ghcr.io/miantiao-me/gosonic:sha-d76de5e@sha256:76931c59be17bb822dd9c6ebaaa8f614f0aba9ef905eb7f43ce243666809b01c
+    image: registry.lazycat.cloud/czyt/miantiao-me/gosonic:4b4b409be591bc86
     environment:
       - TZ=Asia/Shanghai
       - GOSONIC_ADDR=:4533
@@ -18,7 +18,7 @@ services:
       - GOSONIC_PASSWORD={{ .U.password }}
       - GOSONIC_LANG={{ .U.language }}
       - GOSONIC_QUALITY={{ .U.quality }}
-    binds: [/lzcapp/var/gosonic:/data]
+    binds: ['/lzcapp/var/gosonic:/data']
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:4533/ || exit 1"]
       interval: 30s

@@ -8,8 +8,8 @@ services:
   gosonic:
     # 上游镜像 ghcr.io/miantiao-me/gosonic，只有 latest / sha-<commit> tag（无版本 tag），
     # 按「不用 latest」规则钉住 sha tag 的 digest。
-    # upstream: ghcr.io/miantiao-me/gosonic:sha-d76de5e@sha256:76931c59be17bb822dd9c6ebaaa8f614f0aba9ef905eb7f43ce243666809b01c
-    image: registry.lazycat.cloud/czyt/miantiao-me/gosonic:4b4b409be591bc86
+    # upstream: ghcr.io/miantiao-me/gosonic:sha-5be8d89@sha256:1df36d38f544d659c02c5e5fa41f16bc304d0ba9b6fdb69002325a9be255ac3f
+    image: registry.lazycat.cloud/czyt/miantiao-me/gosonic:f5cccf705c33a3ff
     environment:
       - TZ=Asia/Shanghai
       - GOSONIC_ADDR=:4533

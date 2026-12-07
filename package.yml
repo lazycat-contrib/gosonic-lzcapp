@@ -1,5 +1,5 @@
 package: community.lazycat.app.gosonic
-version: 0.1.0
+version: 0.1.1
 name: GoSonic
 description: "Self-hosted Subsonic / OpenSubsonic music server powered by MyGo Music plugins"
 min_os_version: 1.5.0
